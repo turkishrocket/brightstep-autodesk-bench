@@ -1,0 +1,30 @@
+[xcode_slot] got slot 1 at 21:09:36 (timeout 1800s)
+7f82f253d438bfe566966d6cdf32e3f6
+bc9e9e28ba27a39c97891a793cd451fc
+600bb1443b239b4cf359efa2bc29757a
+ls: /opt/homebrew/bin/dotnet: No such file or directory
+/Users/eralp.bayraktar/.dotnet/dotnet
+/Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/KeyLicenseTests.cs(787,14): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/Brightstep.Licensing.Tests.csproj]
+/Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/KeyLicenseTests.cs(799,14): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/Brightstep.Licensing.Tests.csproj]
+/Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/KeyLicenseTests.cs(803,15): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/Brightstep.Licensing.Tests.csproj]
+  Brightstep.Licensing.Tests -> /Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/bin/Debug/net8.0/Brightstep.Licensing.Tests.dll
+Test run for /Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/bin/Debug/net8.0/Brightstep.Licensing.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   128, Skipped:     0, Total:   128, Duration: 83 ms - Brightstep.Licensing.Tests.dll (net8.0)
+ok   m-i: new LicenseOptions() without initializer: RELEASE-CHECK FAIL: a LicenseOptions is created without an initializer setting Mode = LicenseMode.Key
+ok   QA P3 (m-i): target-typed HttpKeyClient c = new(staging): RELEASE-CHECK FAIL: add-in source builds HttpKeyClient with its own endpoint
+ok   m-i: other URL literal anywhere in a licensing wiring file: RELEASE-CHECK FAIL: URL 'https://license-staging.example.workers.dev' in licensing wiring (only https://brightsteptech.com/api/license and https://brightsteptech.com/apps/schedules-to-excel/... are allowed there)
+ok   QA P4 (m-n): house pattern ProductCode = Product.Code, BuyUrl = Product.BuyUrl: RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 1 dll(s)
+ok   m-n: Product.Code resolves to the old code: RELEASE-CHECK FAIL: ProductCode 'schedules-excel' is not 'schedules-to-excel'
+ok   m-n: Product.Code is a mutable field: RELEASE-CHECK FAIL: ProductCode = Product.Code does not resolve to exactly one constant string literal
+ok   QA P5 (m-i): reflection sets Endpoint: RELEASE-CHECK FAIL: reflection on a licensing type in the add-in source
+ok   QA P6 (m-n): unrelated /buy URL outside licensing wiring: RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 1 dll(s)
+ok   m-n: dll with an unrelated /buy URL: RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 1 dll(s)
+ok   m-i: the same URL inside a licensing wiring file: RELEASE-CHECK FAIL: URL 'https://www.autodesk.com/buying' in licensing wiring (only https://brightsteptech.com/api/license and https://brightsteptech.com/apps/schedules-to-excel/... are allowed there)
+ok   QA P7 (m-i): o.Mode = (LicenseMode)0 after the initializer: RELEASE-CHECK FAIL: a cast to LicenseMode in the add-in source
+ok   m-i: o.Mode = 0: RELEASE-CHECK FAIL: Mode set to 0/default (= Entitlement) in the add-in source
+ok   real built library dll today (netstandard2.0): RELEASE-CHECK FAIL: Brightstep.Licensing.dll: no prod-1 public key found
+ok   the repo itself today (placeholder; schedules-excel not wired): RELEASE-CHECK FAIL: add-in source never creates LicenseOptions
+release-check tests: 51 passed, 0 failed
+[xcode_slot] phases build=0s test=0s total=35s

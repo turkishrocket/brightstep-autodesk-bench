@@ -1,0 +1,66 @@
+{
+  "check_weights": "2i-1",
+  "note": "test-1 vectors for the license lease FORMAT (research/specs/license-lease-FORMAT.md). TEST KEY ONLY.",
+  "kid": "test-1",
+  "public_key_raw_b64": "BERzRhLVPl5J4zS1YMEAcMx79XNA6eX/WNX1FjGlHWpF9T1DJZivdQ/VdkHAkdi9T1UN9SQBHB2wrvNroZ4oft8=",
+  "public_key_spki_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAERHNGEtU+XknjNLVgwQBwzHv1c0Dp\n5f9Y1fUWMaUdakX1PUMlmK91D9V2QcCR2L1PVQ31JAEcHbCu82uhnih+3w==\n-----END PUBLIC KEY-----\n",
+  "private_key_pkcs8_pem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg6RRJ4JcTwuCmxy56\nvUyinHyTCiJQo0+GL6CoOfnzhQmhRANCAAREc0YS1T5eSeM0tWDBAHDMe/VzQOnl\n/1jV9RYxpR1qRfU9QyWYr3UP1XZBwJHYvU9VDfUkARwdsK7za6GeKH7f\n-----END PRIVATE KEY-----\n",
+  "context": {
+    "product": "schedules-excel",
+    "host_user_id": "TESTUSER42",
+    "machine_name": "PC1",
+    "os_user": "drafter",
+    "user_hash": "fb0492779b83a29d6f69fe48762caff5da882a9fcc735c1c67bb9c46b375da00",
+    "machine_hash": "b91175fe60030b76f9de791349e1261608977cb625776cb9c65443f4903917b3"
+  },
+  "lease": "eyJ2IjoxLCJraWQiOiJ0ZXN0LTEiLCJsaWQiOiJsaWNfdGVzdF8wMDAxIiwicHJvZHVjdCI6InNjaGVkdWxlcy1leGNlbCIsInVzZXJfaGFzaCI6ImZiMDQ5Mjc3OWI4M2EyOWQ2ZjY5ZmU0ODc2MmNhZmY1ZGE4ODJhOWZjYzczNWMxYzY3YmI5YzQ2YjM3NWRhMDAiLCJtYWNoaW5lX2hhc2giOiJiOTExNzVmZTYwMDMwYjc2ZjlkZTc5MTM0OWUxMjYxNjA4OTc3Y2I2MjU3NzZjYjljNjU0NDNmNDkwMzkxN2IzIiwicGxhbiI6InllYXIiLCJpYXQiOjE3OTc0NjU2MDAsImV4cCI6MTc5ODA3MDQwMH0.ncDLv9wso5ql0aZGJDkATI5HJUgXiZG3lDcxGCzRiyProAdUgzt1dLKPPx9Vzqw71mjlozmkwxXAuppMsdRRhg",
+  "lease_payload": {
+    "v": 1,
+    "kid": "test-1",
+    "lid": "lic_test_0001",
+    "product": "schedules-excel",
+    "user_hash": "fb0492779b83a29d6f69fe48762caff5da882a9fcc735c1c67bb9c46b375da00",
+    "machine_hash": "b91175fe60030b76f9de791349e1261608977cb625776cb9c65443f4903917b3",
+    "plan": "year",
+    "iat": 1797465600,
+    "exp": 1798070400
+  },
+  "accept_at_unix": [
+    1797379200,
+    1797465600,
+    1798070399
+  ],
+  "reject_at_unix": [
+    1797379199,
+    1798070400,
+    1798070401
+  ],
+  "valid_keys": [
+    {
+      "input": "BRST-7K3QX-9ZM2P-DV4TR-8HWCC",
+      "normalised": "7K3QX9ZM2PDV4TR8HWCC"
+    },
+    {
+      "input": "  brst ol234 56789 abcde fghj5 ",
+      "normalised": "0123456789ABCDEFGHJ5"
+    },
+    {
+      "input": "ZZZZZZZZZZZZZZZZZZZQ",
+      "normalised": "ZZZZZZZZZZZZZZZZZZZQ"
+    }
+  ],
+  "invalid_keys": [
+    {
+      "input": "BRST-7K3QX-9ZM2P-DV4TR-8HWCD",
+      "why": "check symbol wrong"
+    },
+    {
+      "input": "BRST-7K3QX-9ZM2P-DV4TR-8HWC",
+      "why": "19 symbols"
+    },
+    {
+      "input": "BRST-UUUUU-9ZM2P-DV4TR-8HWCC",
+      "why": "U is not a Crockford symbol"
+    }
+  ]
+}

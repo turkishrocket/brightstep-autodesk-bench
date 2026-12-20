@@ -1,0 +1,22 @@
+[xcode_slot] got slot 1 at 20:22:19 (timeout 1800s)
+  Passed Probe.Q1_nbsp_or_newline_in_pasted_key_is_rejected_by_client [3 ms]
+ Q1 nbsp: client normalise = False
+ Q1 crlf: client normalise = False
+ Q1 nbhyphen: client normalise = False
+ Q1 lower: client normalise = True
+ Q1 tab: client normalise = True
+  Passed Probe.Q3_product_code_left_empty_falls_back_to_Product_and_server_says_wrong_product [12 ms]
+ Q3 ProductCode empty -> sent product 'SchedulesToExcel': KeyNeeded "This license key is for a different Brightstep add-in."
+  Passed Probe.Q2_non_persistent_vdi_new_machine_name_each_login_loses_the_key [2 ms]
+ Q2 login1 enter key: Licensed
+ Q2 login2 (roamed AppData, new VM name): KeyNeeded / HasKey=False / "Your 14-day trial has ended. To keep using it, buy a license and enter your license key."
+  Passed Probe.Q6_wrong_pc_clock_online_message [< 1 ms]
+ Q6 PC clock 10 days fast, online: KeyNeeded "Your key is saved, but we could not reach the license server. Connect to the internet and try again."
+  Passed Probe.Q4_refund_during_trial_blocks_remaining_trial_days [< 1 ms]
+ Q4 day 3 of 14, revoked: Revoked MayRun=False
+  Passed Probe.Q5_server_down_8_days_message_and_calls_per_click [1 ms]
+ Q5 day 8 of outage: KeyNeeded "We could not confirm your license. Connect to the internet and try again."; server calls for 3 clicks = 3
+  Passed Probe.Q7_release_verifier_and_kid_confusion [< 1 ms]
+ Q7 release verifier + test-1 lease: KeyNeeded; Release kids = []
+ Q7 if the test public key were embedded as prod-1, a lease the repo key signs with kid=test-1 verifies: False
+[xcode_slot] phases build=0s test=0s total=2s
