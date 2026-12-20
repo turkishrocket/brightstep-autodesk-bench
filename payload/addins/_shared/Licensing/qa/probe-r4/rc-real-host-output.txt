@@ -1,0 +1,24 @@
+RELEASE-CHECK FAIL: a LicenseOptions initializer does not set Mode = LicenseMode.Key: { AppId = Product.MarketplaceAppId, Product = "DeleteLevelSafely", TrialDays = 14, SigningSalt = "dls-2026-12", }
+RELEASE-CHECK FAIL: add-in source never sets ProductCode
+RELEASE-CHECK FAIL: BuyUrl = > string.IsNullOrWhiteSpace(StoreUrl) ? StoreFallbackUrl : StoreUrl is not a single string literal or constant
+RELEASE-CHECK FAIL: prod-1 public key is still the placeholder (LeaseVerifier.Prod1PublicKey)
+RELEASE-CHECK FAIL: DeleteLevelSafely.dll: no prod-1 public key found
+RELEASE-CHECK FAIL: DeleteLevelSafely.dll: does not hold the product code 'delete-level-safely' (built from other source?)
+RELEASE-CHECK FAIL: DeleteLevelSafely.dll: does not hold the buy URL 'https://brightsteptech.com/apps/delete-level-safely/buy/'
+RELEASE-CHECK FAIL: a dll still holds the prod-1 placeholder
+RELEASE-CHECK FAIL: a LicenseOptions initializer does not set Mode = LicenseMode.Key: { AppId = Product.MarketplaceAppId, Product = Product.AppDataFolder, TrialDays = 14, SigningSalt = Product.SigningSalt }
+RELEASE-CHECK FAIL: add-in source never sets ProductCode
+RELEASE-CHECK FAIL: BuyUrl = > string.IsNullOrWhiteSpace(StoreUrl) ? StoreFallbackUrl : StoreUrl is not a single string literal or constant
+RELEASE-CHECK FAIL: prod-1 public key is still the placeholder (LeaseVerifier.Prod1PublicKey)
+RELEASE-CHECK FAIL: RoomDataSheets.dll: no prod-1 public key found
+RELEASE-CHECK FAIL: RoomDataSheets.dll: does not hold the product code 'room-data-sheets' (built from other source?)
+RELEASE-CHECK FAIL: RoomDataSheets.dll: does not hold the buy URL 'https://brightsteptech.com/apps/room-data-sheets/buy/'
+RELEASE-CHECK FAIL: a dll still holds the prod-1 placeholder
+RELEASE-CHECK FAIL: add-in source never creates LicenseOptions
+RELEASE-CHECK FAIL: add-in source never sets ProductCode
+RELEASE-CHECK FAIL: add-in source never sets BuyUrl
+RELEASE-CHECK FAIL: prod-1 public key is still the placeholder (LeaseVerifier.Prod1PublicKey)
+RELEASE-CHECK FAIL: SchedulesToExcel.dll: no prod-1 public key found
+RELEASE-CHECK FAIL: SchedulesToExcel.dll: does not hold the product code 'schedules-to-excel' (built from other source?)
+RELEASE-CHECK FAIL: SchedulesToExcel.dll: does not hold the buy URL 'https://brightsteptech.com/apps/schedules-to-excel/buy/'
+RELEASE-CHECK FAIL: a dll still holds the prod-1 placeholder

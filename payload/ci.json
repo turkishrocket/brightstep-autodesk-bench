@@ -1,0 +1,13 @@
+{
+ "configuration": "Release",
+ "builds": [
+  {
+   "project": "addins/fire-truck-turning/src/FireTruckTurning.AutoCAD/FireTruckTurning.AutoCAD.csproj",
+   "properties": { "AcadVersion": ["2025", "2026", "2027"] }
+  }
+ ],
+ "tests": [
+  "addins/fire-truck-turning/tests/FireTruckTurning.Core.Tests/FireTruckTurning.Core.Tests.csproj",
+  "addins/_shared/Licensing/tests/Brightstep.Licensing.Tests.csproj"
+ ]
+}

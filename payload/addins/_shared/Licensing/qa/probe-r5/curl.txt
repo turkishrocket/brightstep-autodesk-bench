@@ -1,0 +1,14 @@
+schedules-to-excel privacy 200
+schedules-to-excel eula 200
+schedules-to-excel buy 404
+$4.99 a month or $49 a year per use
+1
+delete-level-safely privacy 200
+delete-level-safely eula 200
+delete-level-safely buy 404
+$39 a year (yearly only) per user
+1
+room-data-sheets privacy 404
+room-data-sheets eula 404
+room-data-sheets buy 404
+0

@@ -1,0 +1,27 @@
+name: autodesk-ci
+on:
+  push:
+    branches: ["run/**"]
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: payload
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: build and test
+        run: '& ../ci.ps1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ci-out
+          path: ci-out
+          retention-days: 1

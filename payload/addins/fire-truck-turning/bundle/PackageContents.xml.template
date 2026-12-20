@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+  SchemaVersion="1.0"
+  AutodeskProduct="AutoCAD"
+  ProductType="Application"
+  Name="@@NAME@@"
+  AppVersion="@@VERSION@@"
+  Description="Draw your fire department&apos;s truck turning through your site plan: swept path, wheel tracks and every curb or wall it hits."
+  Author="Brightstep Tech Inc"
+  ProductCode="{2cfd8951-42a6-4f2c-858f-2e280b353545}"
+  UpgradeCode="{4d97ce68-9daa-4359-b559-ca163390debe}"
+  Icon="./Contents/Resources/FireTruckTurning.png"
+  HelpFile="./Contents/Help/FireTruckTurning.html"
+  OnlineDocumentation="./Contents/Help/FireTruckTurning.html">
+  <CompanyDetails Name="Brightstep Tech Inc" Email="@@SUPPORT_EMAIL@@" Url="@@SUPPORT_URL@@" />
+@@COMPONENTS@@</ApplicationPackage>

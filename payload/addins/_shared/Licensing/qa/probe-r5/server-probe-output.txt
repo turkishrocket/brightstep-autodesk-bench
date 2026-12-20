@@ -1,0 +1,6 @@
+P1 parallel unknown keys answered 200: 200 of 200 (cap 50); writes 0
+P2 1000 unknown keys from 1000 addresses of one /64: 1000 answered 200; D1 statements 1000, writes 0
+P3 unk:attacker before 50, after 1000 fillers in the same window 0 (maxEntries 1000; default 100000)
+P4a one key, 260 checks over 250 IPs in one window: 200 allowed, rows written 661 (3.31 per allowed)
+P5 one sweep with 30 due failing rows (cap 25): rows written 75
+P5 next 24 h, 30 failing rows: rows written 316
