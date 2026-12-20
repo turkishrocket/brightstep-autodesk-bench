@@ -1,0 +1,152 @@
+12:        B.EntitlementLicenseCheck _check;
+21:                _check = new B.EntitlementLicenseCheck(() => userId, new B.AutodeskEntitlementClient(),
+23:                    new B.LicenseOptions { Mode = B.LicenseMode.Key, ProductCode = "schedules-to-excel", BuyUrl = "https://brightsteptech.com/apps/schedules-to-excel/buy/", AppId = AppId, Product = "SchedulesToExcel", SigningSalt = "SchedulesToExcel-v1", HostName = "Revit" });
+== R1 schedules-excel: Mode=Key in options but still EntitlementLicenseCheck (never Key at run time)
+RELEASE-CHECK FAIL: add-in source never creates LicenseOptions
+RELEASE-CHECK FAIL: Mode = B.LicenseMode.Key: only LicenseMode.Key is allowed
+exit 1
+26:        public const string Code = "delete-level-safely";
+27:        public static string BuyUrl => "https://brightsteptech.com/apps/delete-level-safely/buy/";
+            _license ??= LicenseChecks.Create(() => RevitApp.IsLoggedIn ? app.LoginUserId : null, new LicenseOptions
+                {
+                    Mode = LicenseMode.Key, ProductCode = Product.Code, BuyUrl = Product.BuyUrl,
+                    // One source: Product.MarketplaceAppId (empty = trial only; RELEASE=1 ./build.sh refuses it).
+                    AppId = Product.MarketplaceAppId,
+                    Product = "DeleteLevelSafely",
+                    TrialDays = 14,
+                    SigningSalt = "dls-2026-12",
+                }, FileRecordStore.ForProduct("DeleteLevelSafely"));
+            LicenseResult lic;
+            // A throwing check must not crash Revit or block a paying user: fail open with a plain note.
+            try { lic = _license.Check(); }
+            catch (Exception) { lic = new LicenseResult(LicenseState.LicensedOffline, 0, Product.LicenceCheckFailed); }
+            note = lic.State == LicenseState.Trial || lic.Message == Product.LicenceCheckFailed ? lic.Message : null;
+            if (lic.MayRun) return true;
+            var d = new TaskDialog(Product.Name) { MainInstruction = Product.TrialEnded(lic.Message), CommonButtons = TaskDialogCommonButtons.Close };
+            d.AddCommandLink(TaskDialogCommandLinkId.CommandLink1, "Buy " + Product.Name, "Opens the Autodesk Marketplace page in your browser.");
+            if (d.Show() == TaskDialogResult.CommandLink1) Web.Open(Product.BuyUrl);
+            return false;
+        }
+
+        public static Document? ProjectOrSay(ExternalCommandData data)
+        {
+            var doc = data.Application.ActiveUIDocument?.Document;
+            if (doc == null || doc.IsFamilyDocument)
+            {
+                TaskDialog.Show(Product.Name, "Open a project first. Levels live in projects, not in families.");
+                return null;
+            }
+            if (doc.IsReadOnly)
+            {
+                TaskDialog.Show(Product.Name, "This model is read-only, so nothing can be changed.");
+                return null;
+            }
+            return doc;
+        }
+
+        public static void Own(Window w, ExternalCommandData data)
+        {
+            try { new System.Windows.Interop.WindowInteropHelper(w).Owner = data.Application.MainWindowHandle; } catch (Exception) { }
+        }
+    }
+
+    [Transaction(TransactionMode.Manual)]
+    public sealed class DeleteLevelCommand : IExternalCommand
+    {
+        public Result Execute(ExternalCommandData data, ref string message, ElementSet elements)
+        {
+            var doc = Gate.ProjectOrSay(data);
+            if (doc == null || !Gate.MayRun(data, out var note)) return Result.Cancelled;
+            var start = (data.Application.ActiveUIDocument?.ActiveView as ViewPlan)?.GenLevel?.Id;
+            var w = new MainWindow(doc, MainWindow.Mode.Delete, note, start, null);
+            Gate.Own(w, data);
+            w.ShowDialog();
+            return Result.Succeeded;
+        }
+    }
+
+    [Transaction(TransactionMode.Manual)]
+    public sealed class MoveToLevelCommand : IExternalCommand
+    {
+        public Result Execute(ExternalCommandData data, ref string message, ElementSet elements)
+        {
+            var doc = Gate.ProjectOrSay(data);
+            if (doc == null) return Result.Cancelled;
+            var sel = data.Application.ActiveUIDocument.Selection.GetElementIds();
+            if (sel.Count == 0)
+            {
+                TaskDialog.Show(Product.Name, "Select the elements to move first, then click Move to Level.");
+                return Result.Cancelled;
+            }
+            if (!Gate.MayRun(data, out var note)) return Result.Cancelled;
+            var start = (data.Application.ActiveUIDocument?.ActiveView as ViewPlan)?.GenLevel?.Id;
+            var w = new MainWindow(doc, MainWindow.Mode.Move, note, start, sel);
+            Gate.Own(w, data);
+            w.ShowDialog();
+            return Result.Succeeded;
+        }
+    }
+
+    [Transaction(TransactionMode.Manual)] // the dry-run delete needs a transaction (always rolled back)
+    public sealed class WhatsOnLevelCommand : IExternalCommand
+    {
+        public Result Execute(ExternalCommandData data, ref string message, ElementSet elements)
+        {
+            var doc = data.Application.ActiveUIDocument?.Document;
+            if (doc == null || doc.IsFamilyDocument) { TaskDialog.Show(Product.Name, "Open a project first."); return Result.Cancelled; }
+            if (!Gate.MayRun(data, out var note)) return Result.Cancelled;
+            var start = (data.Application.ActiveUIDocument?.ActiveView as ViewPlan)?.GenLevel?.Id;
+            var w = new MainWindow(doc, MainWindow.Mode.List, note, start, null);
+            Gate.Own(w, data);
+            w.ShowDialog();
+            return Result.Succeeded;
+        }
+    }
+
+    /// <summary>Help works with no document open.</summary>
+    public sealed class AlwaysAvailable : IExternalCommandAvailability
+    {
+        public bool IsCommandAvailable(UIApplication app, CategorySet selected) => true;
+    }
+
+    [Transaction(TransactionMode.ReadOnly)]
+    public sealed class AboutCommand : IExternalCommand
+    {
+        public Result Execute(ExternalCommandData data, ref string message, ElementSet elements)
+        {
+            Web.ShowAbout();
+            return Result.Succeeded;
+        }
+    }
+
+    internal static class Web
+    {
+        /// <summary>Opens a page in the user's browser (the add-in itself makes no request).</summary>
+        public static void Open(string url)
+        {
+            try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
+== R2 delete-level wired per README with Product.BuyUrl => literal
+RELEASE-CHECK FAIL: BuyUrl = > "https://brightsteptech.com/apps/delete-level-safely/buy/" is not a single string literal or constant
+exit 1
+== R2b same, Product.BuyUrl as const (control)
+RELEASE-CHECK PASS: delete-level-safely (delete-level), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/delete-level-safely/buy/, 1 dll(s)
+exit 0
+            userId,
+            new AutodeskEntitlementClient(),
+            FileRecordStore.ForProduct(Product.AppDataFolder),
+            new SystemClock(),
+            new LicenseOptions { AppId = Product.MarketplaceAppId, Product = Product.AppDataFolder, TrialDays = 14, SigningSalt = Product.SigningSalt });
+
+        public static bool MayRun(ExternalCommandData data, out string? note)
+        {
+            userId,
+            new AutodeskEntitlementClient(),
+            FileRecordStore.ForProduct(Product.AppDataFolder),
+            new SystemClock(),
+            new LicenseOptions { Mode = LicenseMode.Key, ProductCode = "room-data-sheets", BuyUrl = "https://brightsteptech.com/apps/room-data-sheets/buy/", AppId = Product.MarketplaceAppId, Product = Product.AppDataFolder, TrialDays = 14, SigningSalt = Product.SigningSalt });
+
+        public static bool MayRun(ExternalCommandData data, out string? note)
+        {
+== R3 room-data-sheets: literals in options, Product.BuyUrl (Marketplace fallback) untouched
+RELEASE-CHECK FAIL: BuyUrl = > string.IsNullOrWhiteSpace(StoreUrl) ? StoreFallbackUrl : StoreUrl is not a single string literal or constant
+exit 1

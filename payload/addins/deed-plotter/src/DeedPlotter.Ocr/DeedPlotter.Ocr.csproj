@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Windows OCR behind Core's IOcrReader (SPEC Decisions: OCR). Its own assembly, loaded by the palette only when the
+       user clicks "Open PDF or image": if it can't load in acad.exe (host check H0), paste still works and v1 ships
+       without it (SPEC stop rule). One build serves AutoCAD 2025-2027 (.NET 8 and .NET 10 both run net8.0 code). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <AssemblyName>Brightstep.DeedPlotter.Ocr</AssemblyName>
+    <RootNamespace>DeedPlotter.Ocr</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>disable</Nullable>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+  <!-- A class library does not copy the WinRT projection: copy the two runtime DLLs next to ours so acad.exe finds them. -->
+  <Target Name="CopyWinRtProjection" AfterTargets="Build">
+    <Copy SourceFiles="@(ReferencePath)" Condition="'%(Filename)' == 'Microsoft.Windows.SDK.NET' Or '%(Filename)' == 'WinRT.Runtime'" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <ItemGroup>
+    <ProjectReference Include="../DeedPlotter.Core/DeedPlotter.Core.csproj" />
+  </ItemGroup>
+</Project>

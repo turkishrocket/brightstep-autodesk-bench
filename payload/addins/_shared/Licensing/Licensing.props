@@ -1,0 +1,24 @@
+<Project>
+  <!-- Import this in the host project (Revit/AutoCAD layer) of every add-in:
+         <Import Project="../../../_shared/Licensing/Licensing.props" />
+       It compiles Licensing.cs INTO that add-in's own assembly. Never reference Brightstep.Licensing.csproj from an
+       add-in: Revit 2024/2025 and AutoCAD load every add-in into one AppDomain, so a shared Brightstep.Licensing.dll
+       would be loaded once (first add-in wins) for all of our add-ins. -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)src/Licensing.cs" Link="Shared/Licensing.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+  <!-- Remove a stale copy left in bin/ by an older build that still referenced the project. -->
+  <Target Name="BrightstepLicensingCleanStale" BeforeTargets="Build">
+    <Delete Files="$(OutDir)Brightstep.Licensing.dll;$(OutDir)Brightstep.Licensing.pdb" />
+  </Target>
+  <Target Name="BrightstepLicensingGuard" AfterTargets="Build">
+    <Error Condition="@(ProjectReference->AnyHaveMetadataValue('Filename', 'Brightstep.Licensing'))"
+           Text="Do not reference Brightstep.Licensing.csproj from an add-in. Import _shared/Licensing/Licensing.props (compiles the source in). See _shared/Licensing/README.md." />
+    <Error Condition="Exists('$(OutDir)Brightstep.Licensing.dll')"
+           Text="$(OutDir)Brightstep.Licensing.dll exists: a shared licensing DLL must never ship (one AppDomain in Revit 2024/2025 and AutoCAD). Delete it and remove the reference." />
+  </Target>
+</Project>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+  SchemaVersion="1.0"
+  AutodeskProduct="AutoCAD"
+  ProductType="Application"
+  Name="@@NAME@@"
+  AppVersion="@@VERSION@@"
+  Description="Paste or open a deed and get the tract drawn in AutoCAD, with every call checked and a closure report."
+  Author="Brightstep Tech Inc"
+  ProductCode="{cec73f26-b7f2-4477-bc48-d043c3aafdde}"
+  UpgradeCode="{fd69bdca-8bcc-42b9-927c-6cae1c1c199b}"
+  Icon="./Contents/Resources/DeedPlotter.png"
+  HelpFile="./Contents/Help/DeedPlotter.html"
+  OnlineDocumentation="./Contents/Help/DeedPlotter.html">
+  <CompanyDetails Name="Brightstep Tech Inc" Email="@@SUPPORT_EMAIL@@" Url="@@SUPPORT_URL@@" />
+@@COMPONENTS@@</ApplicationPackage>

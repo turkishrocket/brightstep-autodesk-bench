@@ -1,0 +1,42 @@
+[xcode_slot] got slot 1 at 20:35:11 (timeout 1800s)
+[xUnit.net 00:00:00.08]     Probe.Q3_product_code_left_empty_falls_back_to_Product_and_server_says_wrong_product [FAIL]
+[xUnit.net 00:00:00.08]         /Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/qa/probe-r2/Probe.cs(68,0): at Probe.Q3_product_code_left_empty_falls_back_to_Product_and_server_says_wrong_product()
+[xUnit.net 00:00:00.09]     Probe.Q2_non_persistent_vdi_new_machine_name_each_login_loses_the_key [FAIL]
+[xUnit.net 00:00:00.09]         /Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/qa/probe-r2/Probe.cs(62,0): at Probe.Q2_non_persistent_vdi_new_machine_name_each_login_loses_the_key()
+[xUnit.net 00:00:00.09]         Q2 login1 enter key: Licensed
+[xUnit.net 00:00:00.09]         Q2 login2 (roamed AppData, new VM name): Licensed / HasKey=True / "Licensed."
+  Passed Probe.Q1_nbsp_or_newline_in_pasted_key_is_rejected_by_client [3 ms]
+ Q1 nbsp: client normalise = True
+ Q1 crlf: client normalise = True
+ Q1 nbhyphen: client normalise = True
+ Q1 lower: client normalise = True
+ Q1 tab: client normalise = True
+  Failed Probe.Q3_product_code_left_empty_falls_back_to_Product_and_server_says_wrong_product [2 ms]
+   at Probe.Q3_product_code_left_empty_falls_back_to_Product_and_server_says_wrong_product() in /Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/qa/probe-r2/Probe.cs:line 68
+  Passed Probe2.N4_pooled_vdi_three_logins_three_vm_names [17 ms]
+ N4 login on VDI-17: Licensed
+ N4 login on VDI-42: Licensed
+ N4 login on VDI-99 with server unreachable: KeyNeeded "We could not reach Brightstep's license server. Check your internet connection. If it works, write to contact@brightsteptech.com."
+  Passed Probe2.N3_transient_unknown_key_from_server_drops_a_good_lease_for_the_session [< 1 ms]
+ N3 2-day-old lease, server briefly answers unknown_key: KeyNeeded; 10 min later server fine: KeyNeeded "We do not know this license key. Check it against your license email, or write to contact@brightsteptech.com."; lease file kept=False
+  Failed Probe.Q2_non_persistent_vdi_new_machine_name_each_login_loses_the_key [6 ms]
+     at Probe.Q2_non_persistent_vdi_new_machine_name_each_login_loses_the_key() in /Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/qa/probe-r2/Probe.cs:line 62
+ Q2 login1 enter key: Licensed
+ Q2 login2 (roamed AppData, new VM name): Licensed / HasKey=True / "Licensed."
+  Passed Probe2.N2_rate_limited_429_looks_like_no_internet [< 1 ms]
+ N2 first activation hits 429: KeyNeeded "Your key is saved. We could not reach Brightstep's license server. Check your internet connection. If it works, write to contact@brightsteptech.com."
+  Passed Probe.Q6_wrong_pc_clock_online_message [< 1 ms]
+ Q6 PC clock 10 days fast, online: KeyNeeded "Your key is saved. Your computer's date looks wrong, so we cannot confirm your license. Set the correct date and time in Windows, then try again. If the date is right, write to contact@brightsteptech.com."
+  Passed Probe2.N1_seats_full_then_seat_freed_same_session [< 1 ms]
+ N1 enter key, seats full: SeatsFull "All seats on this license are in use. Ask the person who bought it to add a seat, or write to contact@brightsteptech.com to move a seat to you." HasKey=False
+ N1 stored key, new session, seats_full; seat moved by support; 30 min of clicks: SeatsFull MayRun=False, server calls in those 30 min=0
+  Passed Probe.Q4_refund_during_trial_blocks_remaining_trial_days [< 1 ms]
+ Q4 day 3 of 14, revoked: Trial MayRun=True
+  Passed Probe.Q5_server_down_8_days_message_and_calls_per_click [1 ms]
+ Q5 day 8 of outage: KeyNeeded "Your license must be confirmed online every 7 days, and the last check was more than 7 days ago. We could not reach Brightstep's license server. Check your internet connection. If it works, write to contact@brightsteptech.com."; server calls for 3 clicks = 1
+  Passed Probe.Q7_release_verifier_and_kid_confusion [< 1 ms]
+ Q7 release verifier + test-1 lease: KeyNeeded; Release kids = []
+ Q7 if the test public key were embedded as prod-1, a lease the repo key signs with kid=test-1 verifies: False
+Test Run Failed.
+     Failed: 2
+[xcode_slot] phases build=0s test=0s total=2s
