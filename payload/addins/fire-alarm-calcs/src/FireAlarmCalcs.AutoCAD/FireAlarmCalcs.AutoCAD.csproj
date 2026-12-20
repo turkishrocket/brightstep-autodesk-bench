@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Thin AutoCAD layer. One build per AutoCAD year: dotnet build -c Release -p:AcadVersion=2025|2026|2027 -->
+  <PropertyGroup>
+    <AssemblyName>Brightstep.FireAlarm.AutoCAD</AssemblyName>
+    <RootNamespace>FireAlarmCalcs.AutoCAD</RootNamespace>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>false</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputPath>bin\$(Configuration)\$(AcadVersion)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+    <DefineConstants>$(DefineConstants);ACAD$(AcadVersion)</DefineConstants>
+    <DefineConstants Condition="'$(QaBuild)' == 'true'">$(DefineConstants);QA_NO_LICENSE</DefineConstants>
+    <Nullable>disable</Nullable>
+    <!-- Table.SetTextString / SetBlockTableRecordId (GA, older table API) are marked obsolete in some years. -->
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
+  </PropertyGroup>
+  <!-- Autodesk's own reference packages (nuget.org "AutoCAD.NET"). Same pins as contours-usgs (built 19 Dec). -->
+  <PropertyGroup Condition="'$(AcadVersion)' == '2025'">
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <AcadApiVersion>25.0.1</AcadApiVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(AcadVersion)' == '2026'">
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <AcadApiVersion>25.1.0</AcadApiVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(AcadVersion)' == '2027'">
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AcadApiVersion>26.0.0</AcadApiVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AutoCAD.NET" Version="$(AcadApiVersion)" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../FireAlarmCalcs.Core/FireAlarmCalcs.Core.csproj" />
+  </ItemGroup>
+  <Import Project="../../../_shared/Licensing/Licensing.props" />
+</Project>

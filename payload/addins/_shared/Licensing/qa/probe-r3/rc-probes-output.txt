@@ -1,0 +1,16 @@
+== baseline good source
+RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 0 dll(s) 
+== P1 DLL from stale source (ProductCode schedules-excel, no Mode, no buy URL)
+RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 1 dll(s) 
+== P2 Mode=Key only on an unused options object
+RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 0 dll(s) 
+== P3 target-typed new HttpKeyClient(staging)
+RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 0 dll(s) 
+== P4 house pattern ProductCode = Product.Code
+RELEASE-CHECK FAIL: ProductCode = Product.Code is not a single string literal RELEASE-CHECK FAIL: BuyUrl = Product.BuyUrl is not a single string literal 
+== P5 reflection sets Endpoint
+RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 0 dll(s) 
+== P6 unrelated URL containing /buy
+RELEASE-CHECK FAIL: buy URL 'https://www.autodesk.com/buying' is not 'https://brightsteptech.com/apps/schedules-to-excel/buy/' 
+== P7 o.Mode = (LicenseMode)0 after the initializer
+RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 0 dll(s) 

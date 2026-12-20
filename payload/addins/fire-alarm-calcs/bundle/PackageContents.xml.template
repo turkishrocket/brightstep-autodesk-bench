@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+  SchemaVersion="1.0"
+  AutodeskProduct="AutoCAD"
+  ProductType="Application"
+  Name="@@NAME@@"
+  AppVersion="@@VERSION@@"
+  Description="Fire alarm battery (secondary power) and NAC voltage drop calculations from the devices on your plan and your own data-sheet currents."
+  Author="Brightstep Tech Inc"
+  ProductCode="{6ce9dedf-80fe-4f7c-af81-3ed4ec8cdf28}"
+  UpgradeCode="{ef35a69e-8ecd-4c99-8c67-d74f86cf8afd}"
+  Icon="./Contents/Resources/FireAlarmCalcs.png"
+  HelpFile="./Contents/Help/FireAlarmCalcs.html"
+  OnlineDocumentation="./Contents/Help/FireAlarmCalcs.html">
+  <CompanyDetails Name="Brightstep Tech Inc" Email="@@SUPPORT_EMAIL@@" Url="@@SUPPORT_URL@@" />
+@@COMPONENTS@@</ApplicationPackage>
