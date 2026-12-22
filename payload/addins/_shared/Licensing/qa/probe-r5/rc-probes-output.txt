@@ -1,0 +1,60 @@
+== S1 schedules-excel correct wiring via alias B (expect PASS)
+RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 1 dll(s)
+exit 0
+2:using B = Brightstep . Licensing;
+== S2 same, alias 'using B = Brightstep . Licensing;' (legal; expect PASS)
+RELEASE-CHECK FAIL: add-in source never creates LicenseOptions
+RELEASE-CHECK FAIL: Mode = B.LicenseMode.Key: only LicenseMode.Key is allowed
+exit 1
+== S3 target-typed new() without Mode in Create + unused Key options (expect FAIL)
+RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 1 dll(s)
+exit 0
+== S4 target-typed new() without Mode, only creation (expect FAIL)
+RELEASE-CHECK FAIL: add-in source never creates LicenseOptions
+exit 1
+== S5 o.Mode = Cfg.Mode after the initializer (contrived; expect FAIL)
+RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 1 dll(s)
+exit 0
+== S6 'Mode = LicenseMode.Key' only inside a string literal (contrived; expect FAIL)
+RELEASE-CHECK FAIL: Mode = LicenseMode.Key", SigningSalt = "SchedulesToExcel-v1", HostName = "Revit" }, FileRecordStore.ForProduct("SchedulesToExcel: only LicenseMode.Key is allowed
+exit 1
+== S7 'using static ...LicenseChecks' then Create(...) (legal; safe false fail expected)
+RELEASE-CHECK FAIL: add-in source never builds the check with LicenseChecks.Create
+exit 1
+== S8 Activator.CreateInstance<LicenseOptions>() as the real options (contrived; expect FAIL)
+RELEASE-CHECK PASS: schedules-to-excel (schedules-excel), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/schedules-to-excel/buy/, 1 dll(s)
+exit 0
+            _license ??= LicenseChecks.Create(() => RevitApp.IsLoggedIn ? app.LoginUserId : null, new LicenseOptions
+                {
+                    Mode = LicenseMode.Key, ProductCode = Product.Code, BuyUrl = Product.BuyUrl,
+                    // One source: Product.MarketplaceAppId (empty = trial only; RELEASE=1 ./build.sh refuses it).
+                    AppId = Product.MarketplaceAppId,
+                    Product = "DeleteLevelSafely",
+                    TrialDays = 14,
+                    SigningSalt = "dls-2026-12",
+                }, FileRecordStore.ForProduct("DeleteLevelSafely"));
+0
+== D1 delete-level wired per README, BuyUrl => literal (expect PASS)
+RELEASE-CHECK PASS: delete-level-safely (delete-level), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/delete-level-safely/buy/, 1 dll(s)
+exit 0
+== D2 (r4 R4) Key options into new EntitlementLicenseCheck (expect FAIL)
+RELEASE-CHECK FAIL: add-in source names EntitlementLicenseCheck (qualified, aliased, nameof, typeof or in a string): Key mode must be built with LicenseChecks.Create
+RELEASE-CHECK FAIL: add-in source names AutodeskEntitlementClient (qualified, aliased, nameof, typeof or in a string): Key mode must be built with LicenseChecks.Create
+RELEASE-CHECK FAIL: add-in source never builds the check with LicenseChecks.Create
+exit 1
+        static ILicenseCheck NewCheck(Func<string?> userId) => LicenseChecks.Create(
+            userId,
+            new LicenseOptions { Mode = LicenseMode.Key, ProductCode = "room-data-sheets", BuyUrl = "https://brightsteptech.com/apps/room-data-sheets/buy/", Product = Product.AppDataFolder, TrialDays = 14, SigningSalt = Product.SigningSalt },
+            FileRecordStore.ForProduct(Product.AppDataFolder));
+== M1 room-data-sheets correct wiring, literals, Marketplace Product.BuyUrl (=> expr) left for the old link (expect PASS)
+RELEASE-CHECK PASS: room-data-sheets (room-data-sheets), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/room-data-sheets/buy/, 1 dll(s)
+exit 0
+== M2 (r4 R6) qualified options in Entitlement check + unused Key options (expect FAIL)
+RELEASE-CHECK FAIL: add-in source names EntitlementLicenseCheck (qualified, aliased, nameof, typeof or in a string): Key mode must be built with LicenseChecks.Create
+RELEASE-CHECK FAIL: add-in source names AutodeskEntitlementClient (qualified, aliased, nameof, typeof or in a string): Key mode must be built with LicenseChecks.Create
+RELEASE-CHECK FAIL: add-in source never builds the check with LicenseChecks.Create
+RELEASE-CHECK FAIL: a LicenseOptions initializer does not set Mode = LicenseMode.Key: { AppId = Product.MarketplaceAppId, Product = Product.AppDataFolder, TrialDays = 14, SigningSalt = Product.SigningSalt }
+exit 1
+== M3 property 'LicenseOptions Options { get; } = new() {..}' without Mode + spare Key options (expect FAIL)
+RELEASE-CHECK PASS: room-data-sheets (room-data-sheets), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/room-data-sheets/buy/, 1 dll(s)
+exit 0

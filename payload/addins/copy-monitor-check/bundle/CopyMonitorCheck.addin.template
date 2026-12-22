@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>@@NAME@@</Name>
+    <Assembly>CopyMonitorCheck.dll</Assembly>
+    <AddInId>0ebe5069-41f2-4623-b373-80d310eb421f</AddInId>
+    <FullClassName>CopyMonitorCheck.Revit.App</FullClassName>
+    <VendorId>BRST</VendorId>
+    <VendorDescription>Brightstep Tech Inc</VendorDescription>
+  </AddIn>
+@@MANIFEST_SETTINGS@@</RevitAddIns>

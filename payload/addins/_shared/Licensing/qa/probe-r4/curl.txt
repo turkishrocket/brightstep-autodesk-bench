@@ -1,0 +1,17 @@
+room-finish-schedule-sync privacy 200; room-finish-schedule-sync eula 200; room-finish-schedule-sync buy 404; json m=6.99 y=69 eula$: $6.99 $69  autodesk/paypal-mentions=5 license-key-mentions=0
+schedules-to-excel privacy 200; schedules-to-excel eula 200; schedules-to-excel buy 404; json m=4.99 y=49 eula$: $4.99 $49  autodesk/paypal-mentions=5 license-key-mentions=0
+link-excel-tables-to-sheets privacy 200; link-excel-tables-to-sheets eula 200; link-excel-tables-to-sheets buy 404; json m=6.99 y=69 eula$: $6.99 $69  autodesk/paypal-mentions=5 license-key-mentions=0
+batch-family-shared-parameters privacy 200; batch-family-shared-parameters eula 200; batch-family-shared-parameters buy 404; json m=6.99 y=69 eula$: $6.99 $69  autodesk/paypal-mentions=5 license-key-mentions=0
+keynote-manager privacy 200; keynote-manager eula 200; keynote-manager buy 404; json m=6.99 y=69 eula$: $6.99 $69  autodesk/paypal-mentions=5 license-key-mentions=0
+auto-dimension-room-tags privacy 200; auto-dimension-room-tags eula 200; auto-dimension-room-tags buy 404; json m=9.99 y=99 eula$: $9.99 $99  autodesk/paypal-mentions=5 license-key-mentions=0
+title-blocks-from-excel privacy 200; title-blocks-from-excel eula 200; title-blocks-from-excel buy 404; json m=4.99 y=49 eula$: $4.99 $49  autodesk/paypal-mentions=5 license-key-mentions=0
+delete-level-safely privacy 200; delete-level-safely eula 200; delete-level-safely buy 404; json m=- y=39 eula$: $39  autodesk/paypal-mentions=5 license-key-mentions=0
+naming-standards-and-cleanup privacy 200; naming-standards-and-cleanup eula 200; naming-standards-and-cleanup buy 404; json m=6.99 y=69 eula$: $6.99 $69  autodesk/paypal-mentions=5 license-key-mentions=0
+mep-options-bar privacy 200; mep-options-bar eula 200; mep-options-bar buy 404; json m=4.99 y=49 eula$: $4.99 $49  autodesk/paypal-mentions=5 license-key-mentions=0
+options-bar privacy 200; options-bar eula 200; options-bar buy 404; json m=4.99 y=49 eula$: $4.99 $49  autodesk/paypal-mentions=5 license-key-mentions=0
+wall-type-legend privacy 200; wall-type-legend eula 200; wall-type-legend buy 404; json m=4.99 y=49 eula$: $4.99 $49  autodesk/paypal-mentions=5 license-key-mentions=0
+drawing-register privacy 200; drawing-register eula 200; drawing-register buy 404; json m=7.99 y=69 eula$: $69 $7.99  autodesk/paypal-mentions=5 license-key-mentions=0
+bar-bending-schedule privacy 200; bar-bending-schedule eula 200; bar-bending-schedule buy 404; json m=9.99 y=79 eula$: $79 $9.99  autodesk/paypal-mentions=5 license-key-mentions=0
+sheet-metal-dxf privacy 200; sheet-metal-dxf eula 200; sheet-metal-dxf buy 404; json m=6.99 y=59 eula$: $59 $6.99  autodesk/paypal-mentions=5 license-key-mentions=0
+room-data-sheets privacy 404; room-data-sheets eula 404; room-data-sheets buy 404; json m=14.99 y=129 eula$:  autodesk/paypal-mentions=0 license-key-mentions=0
+area-report privacy 404; area-report eula 404; area-report buy 404; json m=9.99 y=89 eula$:  autodesk/paypal-mentions=0 license-key-mentions=0

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@FULL_NAME@@: help</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#1b1b1b;background:#fff;line-height:1.5;overflow-wrap:anywhere}h1{font-size:24px}h2{font-size:18px;margin-top:24px}code{background:#f4f6f9;padding:1px 4px}table{border-collapse:collapse}td,th{border:1px solid #d8dde6;padding:3px 8px;text-align:left;vertical-align:top}</style>
+</head><body>
+<h1>@@FULL_NAME@@</h1>
+<p>Lists every element in this model that Copy/Monitor links to a linked model, with how far and which way its source moved, and any name change. Coordination Review says "moved". This tells you by how much, across every link, and keeps a record of each drop.</p>
+
+<h2>Check your copies</h2>
+<ol>
+<li>Open the host model and click <b>Check Copy/Monitor</b> (Brightstep tab). There's nothing to fill in.</li>
+<li>The window shows the counts (OK, Changed, Check, First run), the tolerance, what changed since the last run, and one row per monitored element.</li>
+<li>Click a row to select that element and show it in the view. <b>Show source</b> shows the linked model the copy watches (Revit can't select an element inside a link).</li>
+<li><b>Remember this run</b> is checked by default. When you close the window it saves this run in the model, so the next run can show what changed since this one. Uncheck it and nothing is written.</li>
+<li>On your first run, most rows say <b>First run</b>. Look at their numbers, then click <b>Confirm first run</b> (all First run rows, or only the rows you picked). From the next run those rows are OK or Changed.</li>
+</ol>
+
+<h2>Your first run</h2>
+<p>Revit doesn't tell an add-in which element in the link a copy watches. So the first run is a baseline: we propose a pair for each copy (the link element sitting exactly where it is, or for levels and grids the one with the same name) and show its numbers, marked "First run" and unconfirmed. A First run row is never OK and never Changed. When you confirm it, the pair is saved with the run, and from then on every move, rename or deletion of that source is measured against it. The summary says how many rows are on their first run.</p>
+<p>A level or grid with the same name somewhere else shows "First run: same name, 5.000 ft apart (unconfirmed)": the drift is visible, but it's only a proposal until you confirm it. Confirm only pairs you agree with; leave the others and they stay First run.</p>
+
+<h2>How a copy is paired with its source</h2>
+<p>Revit's API says which link a copy watches but not which element in it. A row is OK or Changed only through a pair saved with a remembered run (the link instance and the source element), and only while that source still exists. Without a saved pair we propose one, and the row is First run: an exact unique match (the only link element of that kind sitting where the copy is, with no second one within 10 times the tolerance) or, for levels and grids, the unique same name spelled exactly the same. If a level or grid with a different name sits exactly on the copy, it is Check (renamed, or another one moved here?). Anything else unsure is Check.</p>
+<p>Fixtures get a proposal only from an exact match. A fixture that moved before you confirmed its pair shows as Check.</p>
+
+<h2>What OK, Changed and Check mean</h2>
+<table>
+<tr><th>Status</th><th>When</th></tr>
+<tr><td><b>OK</b></td><td>Paired by a saved pair, the link is loaded and read, and the source is within the tolerance (default 1 mm and 0.01&deg;) with the same name: "In step with <i>source</i> in <i>link</i>". When only the ends of a grid differ, the row stays OK with the note "Ends differ (extents only)".</td></tr>
+<tr><td><b>Changed</b></td><td>Paired by a saved pair, and the source moved, turned or was renamed: "Source level is 0.500 ft higher in the link", "Source grid is 0.333 ft east and turned 0.200&deg; counter-clockwise", "Source grid center moved ..., radius ... larger", "Source moved 0.250 ft north, 0.100 ft up, turned 90.000&deg; counter-clockwise", "Renamed in the link: 'Level 2' -&gt; 'L02'". Also "Source deleted in the link" when the remembered source is gone.</td></tr>
+<tr><td><b>First run</b></td><td>No saved pair yet. The proposed source and its numbers are shown, unconfirmed: "First run: lines up with Level 2 (unconfirmed)", "First run: same name, 5.000 ft apart (unconfirmed)", or "First run: same name, turned 0.200&deg; counter-clockwise (unconfirmed)". Never OK, never Changed. <b>Confirm first run</b> saves the pair; after you confirm, the row says "First run, confirmed" until the next run.</td></tr>
+<tr><td><b>Check</b></td><td>We can't tell, so look at it yourself. Never shown as OK, and never with a distance. The reasons:
+<ul>
+<li>"Can't tell which element in <i>link</i> this copy watches" (the 3 nearest link elements are listed under Details)</li>
+<li>"Several link elements sit here: can't tell which one this copy watches"</li>
+<li>"A different link level sits exactly here: renamed or moved?" (or grid)</li>
+<li>"Moved or not matched; run once when the models agree to start tracking" (fixtures)</li>
+<li>"Another copy points to the same link element"</li>
+<li>"Link not loaded: can't compare" (the last remembered source is shown under Details)</li>
+<li>"The link could not be read", "Mirrored link: can't compare", "Nested link: not compared in v1"</li>
+<li>"Watches 2 links: can't tell which one", "Revit reports no link for this monitor", "The monitored id is not a link instance"</li>
+<li>"Monitors a link and this model at once: can't compare"</li>
+<li>"This element's position could not be read", "The source's position could not be read", "Grid changed between straight and curved"</li>
+<li>"Multi-segment grid: not measured in v1", "The fixture's host is gone"</li>
+<li>"Not measured in v1 (only levels, grids and fixtures are)" for walls, floors, columns, openings and other copied elements (kind Other)</li>
+<li>"No longer monitored": the element was monitored at the last remembered run and isn't now (shown once; the next remembered run doesn't keep it)</li>
+<li>Local monitors (an element watching another element in this model): "The monitored element in this model was not found", "Monitors 2 elements in this model: can't tell which one"</li>
+</ul></td></tr>
+</table>
+
+<h2>Numbers and directions</h2>
+<p>Directions are in project north (east = the model's X, north = its Y); distances in the model's length unit; tolerance shown on the report. Levels are compared by their elevation from the project origin, through the link's placement. Grids: the sideways offset of the source line at the copy's midpoint and the turn of the line (a grid drawn the other way round is the same grid); curved grids: the center move and the radius change. Fixtures: the move east, north and up, and the turn. A model in US survey feet shows US survey feet (1 US ft = 1200/3937 m). Change the tolerance under Details and click <b>Check again</b>; the value is saved with the remembered run.</p>
+
+<h2>Not copied</h2>
+<p>Under Details: the levels and grids of each link that this model monitors which no copy here is paired with, for example "Grid J.5 in Structure.rvt has no copy here". Information only, not counted in the statuses.</p>
+
+<h2>Since last run</h2>
+<p>Needs a remembered run. One line per change: Status changed, Moved, Started monitoring, Lost monitor ("Grid 7 no longer watches the link"), Source deleted, and New not copied. A confirmed First run row that is OK on the next run is not listed as a change. A remembered run from another model (for example a copied file) is ignored with a note.</p>
+
+<h2>Export</h2>
+<p><b>Export Excel and PDF...</b> writes an Excel workbook (sheets Summary, Pairs, Not copied, Since last run, Settings) and a PDF with the summary and the Changed, Check and First run rows (one page for most models; long lists run onto more pages). The file name is <code>&lt;project&gt; copy monitor YYYY-MM-DD.xlsx</code>.</p>
+
+<h2>What it writes</h2>
+<p>Writes nothing except the optional run record (one hidden data element, named transaction "Copy Monitor Check: remember run", one Undo step); never accepts, moves or copies anything. If the model is read-only or another user holds the run record, the report still shows with "Run not remembered".</p>
+
+<h2>What this tool doesn't cover (v1)</h2>
+<p>Accepting or postponing Coordination Review items; creating or re-linking monitors; selecting the source inside the link; measuring walls, floors, columns and openings; multi-segment grids; 2D view-specific grid extents; nested links; fixture type mapping; Navisworks or IFC links; running over many host models at once.</p>
+
+<h2>Trial and license</h2>
+<p>14 days with every feature. After the trial the table still shows; export and Remember this run stay off until you buy. The add-in makes no network call of its own except Autodesk's license check.</p>
+
+<h2>Support</h2>
+<p><a href="@@SUPPORT_URL@@">Support</a> &middot; <a href="@@PRIVACY_URL@@">Privacy policy</a> &middot; <a href="@@EULA_URL@@">End user license agreement</a> &middot; @@SUPPORT_EMAIL@@</p>
+</body></html>

@@ -1,0 +1,24 @@
+PROBE K1: {"seals":10000,"distinctIvs":10000,"wrongLid":"refused","wrongSecret":"refused","format":"v1"}
+✔ K1 keybox: 10,000 seals, distinct IVs; AAD binds the license id; tamper fails (4027.2745ms)
+PROBE K2: {"mailed":true,"key_sealed":null,"plainInRow":false,"plainInLogs":false}
+✔ K2 sealed copy gone after mail; DB row never holds the plain key (1002.066666ms)
+PROBE K3: {"mailsTo":["a@example.test: Your license key for Schedules to Excel and Back for Revit","owner@example.test: Brightstep license: a payment needs your review"]}
+✔ K3 ciphertext moved to another license row: refused, review mail, no wrong key mailed (663.713291ms)
+PROBE K4: {"sweeps":12,"reviewMailsToOwner":12,"buyerMails":0}
+✔ K4 KEY_ENC_SECRET rotated with one unmailed row: review mails per sweep over 1 hour (1045.105417ms)
+PROBE K5: {"sendAttempts":289,"reviewMailsToOwner":0}
+✔ K5 permanent mail failure (bad address): retries per sweep for a day, owner told? (3699.853958ms)
+PROBE K6: {"newBuyerKeyMailed":false,"note":"50 revoked+unmailed rows (refunded before the mail went out)"}
+✔ K6 head of line: 50 old stuck rows (no sealed key) hide a new buyer from the sweep (12.306416ms)
+PROBE K8: {"sameSecondListedNewestFirstNoFlag":false,"failedNewestFlaggedKeeps":true}
+✔ K7 per-IP 5,000: database writes per request, unknown well-formed keys from one IP (5483.913792ms)
+✔ K8 newest-refund: same-second refunds, and a failed newest refund carrying keep_license (1.696209ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17599.350959
+PROBE K7: {"requests":6000,"httpCodes":{"200":5000,"429":1000},"dbWrites":16100,"writesPerRequest":2.68,"rateLimitRows":10001}

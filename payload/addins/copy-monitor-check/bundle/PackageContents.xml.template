@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+  SchemaVersion="1.0"
+  AutodeskProduct="Revit"
+  ProductType="Application"
+  Name="@@NAME@@"
+  AppVersion="@@VERSION@@"
+  Description="Shows every copied level, grid and fixture that no longer matches the linked model: how far, which way, what was renamed or deleted, in one Excel and PDF report."
+  Author="Brightstep Tech Inc"
+  ProductCode="{6eb6c5c6-f394-479e-bf9f-7778283f05a8}"
+  UpgradeCode="{1dcabf18-0c86-4e69-be61-87092c53c48a}"
+  HelpFile="./Contents/Help/CopyMonitorCheck.html"
+  OnlineDocumentation="./Contents/Help/CopyMonitorCheck.html">
+  <CompanyDetails Name="Brightstep Tech Inc" Email="@@SUPPORT_EMAIL@@" Url="@@SUPPORT_URL@@" />
+@@COMPONENTS@@</ApplicationPackage>

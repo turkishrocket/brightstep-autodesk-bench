@@ -1,0 +1,27 @@
+R1 memory {"429":10,"ok":20}
+R1b 30x5 memory {"429":50,"ok":100}
+R1 sql {"429":10,"ok":20}
+R1b 30x5 sql {"429":50,"ok":100}
+R2 refund first: 200 [ 'stripe charge.refunded evt_25: review: not the latest invoice' ] canceled: []
+R2 then checkout: 200 key mailed: true activate: ok sub status: active
+R3: 200 ok canceled: [] [
+R4 concurrent: 200 200 cancel calls: 1
+R4 after deleted+invoice.paid: 200 200 revoked
+R5 invoice.paid 503 then retry: 500 200 [
+R6 late older unpaid after fresh active: ok
+R6 unpaid->active same second, no invoice.paid: expired
+R7 error message: SES SendEmail 400: {"message":"Email address is not verified. The following identities failed the check in region EU-WEST-1: buyer.name@firm.example"} | contains address: true | contains secret: false
+R7 worker log has address: true [
+R8 room-finishes https://brightsteptech.com/apps/room-finishes/buy/
+R8 schedules-excel https://brightsteptech.com/apps/schedules-excel/buy/
+R8 excel-table https://brightsteptech.com/apps/excel-table/buy/
+R8 family-parameters https://brightsteptech.com/apps/family-parameters/buy/
+R8 keynotes https://brightsteptech.com/apps/keynotes/buy/
+R8 auto-dimension https://brightsteptech.com/apps/auto-dimension/buy/
+R8 title-blocks-excel https://brightsteptech.com/apps/title-blocks-excel/buy/
+R8 delete-level https://brightsteptech.com/apps/delete-level/buy/
+R8 standards-cleanup https://brightsteptech.com/apps/standards-cleanup/buy/
+R8 mep-options-bar https://brightsteptech.com/apps/mep-options-bar/buy/
+R8 drawing-register https://brightsteptech.com/apps/drawing-register/buy/
+R8 sheet-metal-dxf https://brightsteptech.com/apps/sheet-metal-dxf/buy/
+R8 wall-type-legend https://brightsteptech.com/apps/wall-type-legend/buy/

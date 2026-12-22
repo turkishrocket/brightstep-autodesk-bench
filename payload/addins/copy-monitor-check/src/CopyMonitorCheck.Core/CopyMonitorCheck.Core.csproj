@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Host-free: no Revit types. netstandard2.0 loads in Revit 2024 (.NET 4.8) and 2025-2027 (.NET 8/10). No package dependencies. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>CopyMonitorCheck.Core</RootNamespace>
+    <AssemblyName>CopyMonitorCheck.Core</AssemblyName>
+  </PropertyGroup>
+</Project>
