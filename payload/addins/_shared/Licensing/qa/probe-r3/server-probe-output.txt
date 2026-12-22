@@ -1,0 +1,29 @@
+(node:91666) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/eralpb/plugins/companies/autodesk/addins/_shared/Licensing/qa/probe-r3/server-probe-r3.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/eralpb/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+S1 owner first ok
+S1 {"429":101,"seats_full":199} owner after: 429 ra=301
+✔ S1 leaked 1-seat key from 300 IPs in 10 min; then the real owner (2503.257583ms)
+S2a 100x3 {"ok":300}
+S2b 150 users x 5 add-ins, one IP, 375 s {"429":150,"ok":600}
+✔ S2 100-seat key, 100 users one IP, 3 Revit launches each in 10 min; 150-user office x 5 add-ins one IP (6096.644417ms)
+S3 mails after checkout 1 key1 present 
+S3 buyer activates key 1: ok
+S3 sweep sent 1 mails total 2
+S3 key 1 three days later: unknown_key
+✔ S3 key mail accepted by SES, then markKeyMailed fails (D1 blip): buyer uses key 1, sweep mails key 2 (13.3665ms)
+S4 key1 activate: ok
+S4 sweep sent 1 mails 2 key1 after: unknown_key
+✔ S4 worker cut after SES accepted (send never returns): sweep after 120 s rotates the used key (267.944667ms)
+S5 review mails 2 contain buyer email: false
+S5 keep_license: [partial goodwill keep_license=1, later full refund no metadata] -> true
+✔ S5 review mails carry no buyer data; keep_license on an EARLIER partial refund (27.528625ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10700.422084
