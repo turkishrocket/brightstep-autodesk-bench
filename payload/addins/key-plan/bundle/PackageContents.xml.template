@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+  SchemaVersion="1.0"
+  AutodeskProduct="Revit"
+  ProductType="Application"
+  Name="@@NAME@@"
+  AppVersion="@@VERSION@@"
+  Description="Adds a key plan to every sheet that shows a plan, with the area that sheet shows filled in from the crop regions and scope boxes of its plan views, and keeps it up to date on rerun. One Undo removes a run."
+  Author="Brightstep Tech Inc"
+  ProductCode="{625e7c9d-0282-499a-ae82-d18a7d1a4348}"
+  UpgradeCode="{71097242-08b2-44eb-88ca-822eb89c7f71}"
+  HelpFile="./Contents/Help/KeyPlan.html"
+  OnlineDocumentation="./Contents/Help/KeyPlan.html">
+  <CompanyDetails Name="Brightstep Tech Inc" Email="@@SUPPORT_EMAIL@@" Url="@@SUPPORT_URL@@" />
+@@COMPONENTS@@</ApplicationPackage>

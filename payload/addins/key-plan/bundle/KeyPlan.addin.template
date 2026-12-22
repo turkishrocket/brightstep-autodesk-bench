@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>@@NAME@@</Name>
+    <Assembly>KeyPlan.dll</Assembly>
+    <AddInId>28d73e22-d19e-4a6c-a459-a311029c75d9</AddInId>
+    <FullClassName>KeyPlan.Revit.App</FullClassName>
+    <VendorId>BRST</VendorId>
+    <VendorDescription>Brightstep Tech Inc</VendorDescription>
+  </AddIn>
+@@MANIFEST_SETTINGS@@</RevitAddIns>

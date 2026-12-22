@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@FULL_NAME@@: help</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#1b1b1b;background:#fff;line-height:1.5;overflow-wrap:anywhere}h1{font-size:24px}h2{font-size:18px;margin-top:24px}code{background:#f4f6f9;padding:1px 4px}table{border-collapse:collapse}td,th{border:1px solid #d8dde6;padding:3px 8px;text-align:left;vertical-align:top}</style>
+</head><body>
+<h1>@@FULL_NAME@@</h1>
+<p>Puts a copy of your key plan on every sheet that shows a plan, at the same spot as the one you placed, with the area that sheet shows filled in. Run it again after a change and it updates the fills it drew.</p>
+
+<h2>Add key plans</h2>
+<ol>
+<li>Make your key plan view (a small plan of the whole floor plate, with its crop on) and place it once on one sheet, where you want it on every sheet.</li>
+<li>On the <b>Brightstep</b> tab, click <b>Key Plans</b>.</li>
+<li>Pick the key plan view and click <b>Run</b>. If you have a sheet open with that viewport selected, it's already picked.</li>
+<li>The result window lists every sheet as <b>Done</b>, <b>Check</b> or <b>Skipped</b>, with the plans it shows and the reason in plain words. Click a row to open the sheet.</li>
+</ol>
+<p>Each sheet that shows a plan gets its own copy of the key plan (with detailing, named "<i>key plan name</i> - <i>sheet number</i>"), placed at the same box center and rotation as the one you placed. The filled area is drawn in that copy as one filled region of the type <i>Key Plan - Shown Area</i>, which you can edit in Revit. The key plan you placed yourself gets the fill for its own sheet too, when that sheet shows a plan.</p>
+
+<h2>What gets filled</h2>
+<ul>
+<li>The filled area is the crop region of the plan views on that sheet (scope box crops included): floor, ceiling, area and structural plans, callouts and dependent views. Sections, elevations, 3D views, drafting views, legends and schedules don't count.</li>
+<li>A sheet with two or more plans shows the area of all of them and is marked Check.</li>
+<li>A plan with its crop turned off can't show an area: the sheet is marked Check. If the sheet has other cropped plans, their area is still filled.</li>
+<li>The fill is cut to the key plan's own crop. If part of the area is outside it, the sheet is marked Check with the share that's outside; if all of it is, nothing is filled.</li>
+<li>A split crop is filled as the union of its pieces and marked Check.</li>
+<li>When a plan has a scope box, its crop is compared with the scope box. If they differ by more than 1/16 in, the sheet is marked Check and the crop is drawn.</li>
+<li>Curved crop edges are drawn as short straight lines within 1/64 in, and the row says so.</li>
+<li>Rotated crops: until we've confirmed in each Revit version how Revit reports a rotated crop, a rotated crop with no scope box is marked Check. With a scope box, the scope box decides.</li>
+<li>Where crops nearly touch, edges shorter than 1/24 in can't be drawn by Revit. The fill is simplified there and the sheet is marked Check.</li>
+</ul>
+
+<h2>Done, Check and Skipped</h2>
+<table>
+<tr><th>Result</th><th>Means</th></tr>
+<tr><td><b>Done</b></td><td>One plan on the sheet, its crop read and confirmed, all inside the key plan, no filled region or detail item in the key plan or in its copy that we didn't draw, nothing you added or changed inside its copy, the key plan's notes unchanged since the copy was made, and, on the sheets where we place a copy, the copy sits inside the title block without covering another view or schedule.</td></tr>
+<tr><td><b>Check</b></td><td>The key plan is there, but look at it: the row says why. A Check is never counted as Done.</td></tr>
+<tr><td><b>Skipped</b></td><td>No plan on the sheet, its number starts with a prefix you listed, Revit can't add a view to it or can't copy the key plan, or you removed its key plan.</td></tr>
+</table>
+<p>We never move your viewports. If our key plan lands outside the title block or over another view or schedule, it's placed and marked Check, naming it.</p>
+
+<h2>Run it again</h2>
+<ul>
+<li>Rerunning updates only fills we drew and you didn't change; your edits are kept and listed. If you changed a fill's shape or its filled region type, it stays as you left it and the sheet is marked Check. If you deleted a fill, we don't draw it again.</li>
+<li>New sheets get a key plan. Nothing doubles: an unchanged rerun makes nothing new.</li>
+<li>If you deleted a key plan copy or its viewport on a sheet, that sheet is listed as removed by you and left alone. To bring it back, check <b>Add key plans again on sheets where I removed them</b> under <b>More options</b>.</li>
+<li>If you moved our key plan on a sheet, it stays where you put it and the row says so.</li>
+<li>If a sheet already has a key plan copy made from a different key plan, it is a Check and nothing is changed or added there. Use <b>Remove Key Plans</b> on that sheet, then Run, to replace it.</li>
+<li>If you move the key plan itself to another sheet, or put a copy we made for one sheet on another, those sheets are a Check that names the sheet to use <b>Remove Key Plans</b> on, and nothing new is drawn on them.</li>
+<li>If your key plan already holds a filled region we didn't draw (a hatch you drew by hand, or one carried over when you duplicated a key plan), Revit copies it into every key plan copy. The run names it in a note, and no sheet is Done until it is gone (Check). We never delete it: if it isn't meant for every sheet, delete it from the key plan, then use <b>Remove Key Plans</b> and Run. Detail items and detail groups count the same way. If a sheet's key plan copy holds one that came in from the key plan, that sheet is a Check too: delete it from that copy if it isn't meant for that sheet.</li>
+<li>Anything you add inside one of our key plan copies (a text note, dimension, region, detail item or a dependent view) is yours. The sheet is a Check that names each item by kind and id, and we never delete it.</li>
+<li>Copies keep their own crop. If you change the crop of your key plan later, the run says so: use <b>Remove Key Plans</b> and run again to copy it again. Notes you add to or change in your key plan later aren't copied either: sheets that would be Done are a Check that says "Key plan notes changed since the copies were made; Remove and Run to refresh."</li>
+<li>In a workshared model, a sheet or key plan someone else has borrowed is left alone and marked Check.</li>
+</ul>
+
+<h2>More options</h2>
+<p>Pick which sheets to do (all are checked), skip sheets whose number starts with a prefix (for example <code>G, A0</code>), choose another filled region type for new fills, and bring back key plans on sheets where you removed them.</p>
+
+<h2>Remove and Undo</h2>
+<p><b>Remove Key Plans</b> deletes only what this tool made: the key plan copies (their viewports go with them) and the fills it drew, on all sheets or on the sheet you have open. When we make a copy, we record every element in it with a fingerprint of its content (its category, type, text, shape and position). Remove deletes a copy only if every element in it is one we recorded and its fingerprint is unchanged. If you added anything (a note, region, detail item or dependent view), changed anything we put there (edited a label, reshaped a hatch, changed our fill), or an element can't be read, the copy is not removed: the result names that sheet and each item, so you can move or delete them and Remove again. A fill we drew in your key plan itself that you changed stays too. Your own views and viewports stay. The filled region type stays in the model. One Undo removes a run, and one Undo brings back a Remove.</p>
+
+<h2>Not in this version</h2>
+<p>Section and elevation arrows, level indicators, key plans inside title block families, zone names or labels in the key plan, graying the rest of the plan, matchlines, making sheets for you (it uses your sheets) and AutoCAD.</p>
+
+<h2>Privacy</h2><p>Your model stays on your computer. Once the add-in is listed on the Autodesk Marketplace, it checks your license by asking Autodesk about your Autodesk user id. That's its only network call. Nothing comes to us. The privacy policy has the details.</p>
+
+<h2>Support</h2><p>Write to <a href="mailto:@@SUPPORT_EMAIL@@">@@SUPPORT_EMAIL@@</a>. Support page: <a href="@@SUPPORT_URL@@">@@SUPPORT_URL@@</a>. Privacy policy: <a href="@@PRIVACY_URL@@">@@PRIVACY_URL@@</a>. End user license agreement: <a href="@@EULA_URL@@">@@EULA_URL@@</a>.</p>
+</body></html>

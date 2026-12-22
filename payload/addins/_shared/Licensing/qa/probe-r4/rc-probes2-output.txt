@@ -1,0 +1,15 @@
+114:            _license ??= new EntitlementLicenseCheck(
+123:                    Mode = LicenseMode.Key, ProductCode = "delete-level-safely", BuyUrl = Product.BuyUrl,
+== R4 delete-level: Key options passed to new EntitlementLicenseCheck (Mode ignored at run time)
+RELEASE-CHECK PASS: delete-level-safely (delete-level), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/delete-level-safely/buy/, 1 dll(s)
+exit 0
+21:                _check = B.LicenseChecks.Create(() => userId, new B.LicenseOptions { Mode = B.LicenseMode.Key, ProductCode = "schedules-to-excel", BuyUrl = "https://brightsteptech.com/apps/schedules-to-excel/buy/", Product = "SchedulesToExcel", SigningSalt = "SchedulesToExcel-v1", HostName = "Revit" }, B.FileRecordStore.ForProduct("SchedulesToExcel"));
+== R5 schedules-excel: correct Key wiring via its 'using B = Brightstep.Licensing' alias
+RELEASE-CHECK FAIL: add-in source never creates LicenseOptions
+RELEASE-CHECK FAIL: Mode = B.LicenseMode.Key: only LicenseMode.Key is allowed
+exit 1
+99:            new Brightstep.Licensing.LicenseOptions { AppId = Product.MarketplaceAppId, Product = Product.AppDataFolder, TrialDays = 14, SigningSalt = Product.SigningSalt });
+101:        static readonly LicenseOptions KeyOptions = new LicenseOptions { Mode = LicenseMode.Key, ProductCode = "room-data-sheets", BuyUrl = Product.BuyUrl, Product = Product.AppDataFolder, SigningSalt = Product.SigningSalt };
+== R6 room-data-sheets: unused Key options + real check on qualified new Brightstep.Licensing.LicenseOptions (Entitlement)
+RELEASE-CHECK PASS: room-data-sheets (room-data-sheets), endpoint https://brightsteptech.com/api/license, buy https://brightsteptech.com/apps/room-data-sheets/buy/, 1 dll(s)
+exit 0

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Host-free: no Revit types. netstandard2.0 loads in Revit 2024 (.NET 4.8) and 2025-2027 (.NET 8/10). No package dependencies.
+       Clipper2 (Boost licence) is vendored under ThirdParty/Clipper2 in our own namespace KeyPlan.Clipper2Lib, so it never
+       clashes with another add-in's copy (other add-ins ship Clipper2Lib in the same DA harness). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>KeyPlan.Core</RootNamespace>
+    <AssemblyName>KeyPlan.Core</AssemblyName>
+    <NoWarn>$(NoWarn);CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625</NoWarn>
+  </PropertyGroup>
+</Project>
