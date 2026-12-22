@@ -1,0 +1,13 @@
+{
+ "configuration": "Release",
+ "builds": [
+  {
+   "project": "addins/gas-pipe-sizing/src/GasPipeSizing.AutoCAD/GasPipeSizing.AutoCAD.csproj",
+   "properties": { "AcadVersion": ["2025", "2026", "2027"] }
+  }
+ ],
+ "tests": [
+  "addins/gas-pipe-sizing/tests/GasPipeSizing.Core.Tests/GasPipeSizing.Core.Tests.csproj",
+  "addins/_shared/Licensing/tests/Brightstep.Licensing.Tests.csproj"
+ ]
+}

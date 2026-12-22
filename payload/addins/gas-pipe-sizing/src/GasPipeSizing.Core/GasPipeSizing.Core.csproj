@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Host-free: no AutoCAD types, no package dependencies. netstandard2.0 loads in AutoCAD 2025-2027 (.NET 8 / 10). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>Brightstep.GasPipeSizing.Core</AssemblyName>
+    <RootNamespace>GasPipeSizing.Core</RootNamespace>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);CS8632;CS0162;CS1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="GasPipeSizing.Core.Tests" />
+  </ItemGroup>
+</Project>

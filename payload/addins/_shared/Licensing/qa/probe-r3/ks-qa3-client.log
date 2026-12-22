@@ -1,0 +1,24 @@
+[xcode_slot] got slot 1 at 20:52:46 (timeout 1800s)
+7a5fa6e06f10b6e67df68d323a516fe3
+  Determining projects to restore...
+  Restored /Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/src/Brightstep.Licensing.csproj (in 131 ms).
+  Restored /Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/Brightstep.Licensing.Tests.csproj (in 131 ms).
+  Brightstep.Licensing -> /Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/src/bin/Debug/netstandard2.0/Brightstep.Licensing.dll
+/Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/KeyLicenseTests.cs(787,14): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/Brightstep.Licensing.Tests.csproj]
+/Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/KeyLicenseTests.cs(799,14): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/Brightstep.Licensing.Tests.csproj]
+/Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/KeyLicenseTests.cs(803,15): warning xUnit1031: Test methods should not use blocking task operations, as they can cause deadlocks. Use an async test method and await instead. (https://xunit.net/xunit.analyzers/rules/xUnit1031) [/Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/Brightstep.Licensing.Tests.csproj]
+  Brightstep.Licensing.Tests -> /Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/bin/Debug/net8.0/Brightstep.Licensing.Tests.dll
+Test run for /Users/eralp.bayraktar/plugins-mirror/companies/autodesk/addins/_shared/Licensing/tests/bin/Debug/net8.0/Brightstep.Licensing.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   128, Skipped:     0, Total:   128, Duration: 133 ms - Brightstep.Licensing.Tests.dll (net8.0)
+ok   dll: test-1 key: RELEASE-CHECK FAIL: the test-1 public key is in this build
+ok   dll: no prod key: RELEASE-CHECK FAIL: x3.dll: no prod-1 public key found
+ok   dll: other buy URL: RELEASE-CHECK FAIL: buy URL 'https://brightsteptech.com/apps/keynote-manager/buy/' is not 'https://brightsteptech.com/apps/schedules-to-excel/buy/'
+ok   dll: /api/license on a staging host: RELEASE-CHECK FAIL: license endpoint string 'https://staging.brightsteptech.com/api/license' is not https://brightsteptech.com/api/license
+ok   dll: bare /api/license path (endpoint built from parts): RELEASE-CHECK FAIL: license endpoint string '/api/license' is not https://brightsteptech.com/api/license
+ok   real built library dll today (netstandard2.0): RELEASE-CHECK FAIL: Brightstep.Licensing.dll: no prod-1 public key found
+ok   the repo itself today (placeholder; schedules-excel not wired): RELEASE-CHECK FAIL: add-in source never sets Mode = LicenseMode.Key
+release-check tests: 30 passed, 0 failed
+[xcode_slot] phases build=0s test=0s total=13s
+EXIT 0

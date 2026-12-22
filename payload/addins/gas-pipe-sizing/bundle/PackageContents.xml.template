@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage
+  SchemaVersion="1.0"
+  AutodeskProduct="AutoCAD"
+  ProductType="Application"
+  Name="@@NAME@@"
+  AppVersion="@@VERSION@@"
+  Description="Sizes every section of the natural gas piping you drew from the meter by the longest length method of IFGC Table 402.4(2), then labels the sizes and places a schedule."
+  Author="Brightstep Tech Inc"
+  ProductCode="{3625885f-866b-478d-acca-26888acf9a00}"
+  UpgradeCode="{73259564-6edd-492e-a9bb-98bd0f8035fa}"
+  Icon="./Contents/Resources/GasPipeSizing.png"
+  HelpFile="./Contents/Help/GasPipeSizing.html"
+  OnlineDocumentation="./Contents/Help/GasPipeSizing.html">
+  <CompanyDetails Name="Brightstep Tech Inc" Email="@@SUPPORT_EMAIL@@" Url="@@SUPPORT_URL@@" />
+@@COMPONENTS@@</ApplicationPackage>

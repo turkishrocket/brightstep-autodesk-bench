@@ -1,0 +1,8 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <PropertyGroup>
+    <AcadVersion Condition="'$(AcadVersion)' == ''">2027</AcadVersion>
+    <!-- One obj folder per AutoCAD year so the four builds never share restore output. -->
+    <BaseIntermediateOutputPath>obj\$(AcadVersion)\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>
